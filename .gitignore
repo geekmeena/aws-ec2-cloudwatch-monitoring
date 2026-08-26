@@ -1,0 +1,25 @@
+# Credentials & local config
+.env
+*.env
+*.pem
+*.key
+*.crt
+.aws/
+**/secrets.*
+**/secret.*
+
+# Common junk
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+
+# IaC artifacts
+.terraform/
+terraform.tfstate*
+*.tfvars
+cdk.out/
+*.template.json
