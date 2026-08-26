@@ -32,6 +32,6 @@ The repository includes a GitHub Actions workflow for infrastructure validation 
 
 ## Future Improvements
 
-- Add Terraform configuration for the EC2 monitoring resources.
+- Make the EC2 AMI configurable or dynamically select a current Amazon Linux AMI.
 - Add configurable alarm thresholds and notification endpoints.
 - Add an architecture diagram.

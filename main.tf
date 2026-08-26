@@ -1,9 +1,24 @@
+data "aws_ami" "amazon_linux" {
+  most_recent = true
+  owners      = ["amazon"]
+
+  filter {
+    name   = "name"
+    values = ["al2023-ami-2023.*-x86_64"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
 resource "aws_sns_topic" "ec2_alerts" {
   name = "ec2-cpu-alerts"
 }
 
 resource "aws_instance" "monitoring_demo" {
-  ami           = "ami-0f58b397bc5c1f2e8"
+  ami           = data.aws_ami.amazon_linux.id
   instance_type = "t2.micro"
 
   tags = {
